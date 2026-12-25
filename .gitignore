@@ -1,0 +1,38 @@
+# Editor & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+
+# Node modules
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+
+# Build & deployment outputs
+backend/main_graph
+backend/dispatch_engine_server
+backend/verify_all
+frontend/build/
+.vercel/
+coverage/
+
+# Environment & local runtime state (never commit secrets)
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+backend/taxi_state.txt
+backend/server-smoke.*
+
+# Compiled binaries
+*.exe
+*.out
+*.dll
+*.so
+*.a
+*.o

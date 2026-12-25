@@ -1,0 +1,21 @@
+{
+  "name": "geodispatch-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "API wrapper for the GeoDispatch C++ Dynamic KD-tree engine",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build:cpp": "g++ -std=c++17 -O2 -I engine/include -o main_graph engine/src/main.cpp engine/src/graph.cpp engine/src/dynamic_kd_tree.cpp engine/src/dispatch_engine.cpp && g++ -std=c++17 -O2 -I engine/include -o dispatch_engine_server engine/src/engine_server.cpp engine/src/graph.cpp engine/src/dynamic_kd_tree.cpp engine/src/dispatch_engine.cpp",
+    "health": "node -e \"fetch('http://localhost:' + (process.env.PORT || 8002) + '/health').then(r => r.json()).then(console.log)\"",
+    "benchmark": "node scripts/benchmark.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "h3-js": "^4.5.0",
+    "pg": "^8.11.5"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
